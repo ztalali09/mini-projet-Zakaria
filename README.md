@@ -1,123 +1,46 @@
-# 🎓 TP OAuth + JWT - Template
+# Connexion avec Google, GitHub et Discord
 
-**BUT Informatique S4 - Module R401**
+TP de BUT Informatique (semestre 4, module R401), publié en février 2026 : ajouter la connexion OAuth 2.0 à une application Vue.js et Express.
 
-## 📋 Objectif du TP
+## Ce qui était fourni et ce que j'ai fait
 
-Implémenter **Google OAuth 2.0** dans une application Vue.js + Express déjà fonctionnelle avec authentification JWT classique (email/password).
+- **Fourni avec le sujet** : l'application avec inscription et connexion par e-mail, les jetons JWT et la base MongoDB.
+- **Demandé** : la connexion avec Google, dans `backend/config/passport.js` et `backend/routes/auth.js`.
+- **Ajouté en plus du sujet** : la connexion avec GitHub et avec Discord.
 
-⏱️ **Temps estimé** : 30 minutes
+## Fonctionnement
 
----
+1. L'utilisateur clique sur un bouton et autorise l'accès chez Google, GitHub ou Discord.
+2. Le serveur retrouve son compte ou le crée.
+3. Il génère un jeton JWT et renvoie l'utilisateur vers l'application.
 
-## 🎯 Ce qui est fourni (85% fait)
+## Technologies
 
-✅ Authentification email/password complète  
-✅ Génération et vérification JWT  
-✅ MongoDB avec modèle User (supporte googleId et picture)  
-✅ CORS configuré  
-✅ Frontend Vue.js complet (Login, Register, Home, AuthCallback)  
-✅ Bouton "Se connecter avec Google" déjà stylisé  
-✅ Middleware d'authentification JWT  
-✅ Routes classiques fonctionnelles
+Vue 3, Vite, Express 5, Passport, JWT et MongoDB.
 
----
+## Installation
 
-## 🚀 Ce que vous devez faire (15% restant)
-
-### ✏️ **TODO 1** : Configuration Passport Google Strategy
-**Fichier** : `backend/config/passport.js`
-
-Implémenter la stratégie Google OAuth 2.0 avec :
-- clientID, clientSecret, callbackURL depuis .env
-- Option passReqToCallback: true
-- Callback async qui cherche/crée l'utilisateur
-
-### ✏️ **TODO 2** : Routes OAuth Google
-**Fichier** : `backend/routes/auth.js`
-
-Créer 2 routes :
-1. **GET /google** : Initie l'authentification Google
-2. **GET /google/callback** : Reçoit le callback, génère JWT, redirige
-
----
-
-## 📦 Installation
-
-### Backend
+Il faut Node.js 20 et MongoDB.
 
 ```bash
-cd backend
+git clone https://github.com/ztalali09/mini-projet-Zakaria.git
+cd mini-projet-Zakaria/backend
+npm install
+cp .env.example .env    # puis remplir les identifiants OAuth
+npm run dev
+```
+
+Dans un second terminal :
+
+```bash
+cd mini-projet-Zakaria/frontend
 npm install
 cp .env.example .env
-# Éditez .env avec vos Google credentials
+npm run dev
 ```
 
-### Frontend
+L'application s'ouvre sur http://localhost:5173 et le serveur sur http://localhost:3000. Chaque service demande de déclarer une adresse de retour, par exemple `http://localhost:3000/auth/google/callback`.
 
-```bash
-cd frontend
-npm install
-cp .env.example .env
-```
+## Limites
 
----
-
-## 🔧 Configuration Google Cloud Console
-
-1. Créer un projet sur [Google Cloud Console](https://console.cloud.google.com/)
-2. API et services → Écran de consentement OAuth → Type: Externe
-3. Ajouter votre email dans Utilisateurs test
-4. Créer des identifiants OAuth 2.0:
-   - **Origines JavaScript**: http://localhost:3000, http://localhost:5173
-   - **URI de redirection**: http://localhost:3000/auth/google/callback
-5. Activer l'API People
-6. Copier Client ID et Secret dans backend/.env
-
----
-
-## 🏃 Lancer l'application
-
-```bash
-# Terminal 1 - MongoDB
-Lancer MongoDB
-
-# Terminal 2 - Backend
-cd backend && npm install && npm run dev
-
-# Terminal 3 - Frontend
-cd frontend && npm install && npm run dev
-```
-
-Frontend: http://localhost:5173  
-Backend: http://localhost:3000
-
----
-
-## 🧪 Tester
-
-1. Créer un compte classique → OK si ça fonctionne
-2. Cliquer sur "Se connecter avec Google"
-3. Autoriser l'accès
-4. Vérifier redirection vers /home avec profil Google
-
----
-
-## 📚 Ressources
-
-- [Passport Google OAuth](https://www.passportjs.org/packages/passport-google-oauth20/)
-- Slides du cours: slides/oauth-google-nodejs-jwt.html (Slides 21, 23, 18)
-
----
-
-## 🐛 Debugging
-
-| Erreur | Solution |
-|--------|----------|
-| redirect_uri_mismatch | Vérifier URL callback dans Google Cloud Console |
-| Access blocked | Ajouter email dans Utilisateurs test |
-| Cannot find module | npm install dans backend |
-
----
-
-**Bon courage ! 🚀**
+- Le jeton est transmis dans l'adresse de la page de retour, ce qui convient à un exercice mais pas à un site réel.
